@@ -848,12 +848,72 @@ p  { margin: 0; }
 @keyframes toast-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes toast-sai   { to { opacity: 0; transform: translateY(10px); } }
 
-/* ---------- 26. Utilitários ---------- */
+/* ---------- 26. Aviso de reposição ---------- */
+.reposicao {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--offwhite); border: 1px solid var(--linha);
+  border-radius: var(--raio-lg); padding: clamp(18px, 2.4vw, 24px);
+}
+.reposicao .bloco-rotulo { justify-content: flex-start; }
+.reposicao-campos { display: flex; gap: 8px; }
+.reposicao-campos input {
+  flex: 1; min-width: 0; padding: 13px 14px;
+  border: 1px solid var(--linha); border-radius: var(--raio);
+  background: var(--branco); font-size: .92rem; outline: none;
+}
+.reposicao-campos input:focus { border-color: var(--marrom); }
+.reposicao #reposicao-msg { min-height: 1em; }
+.reposicao .btn-limpar { align-self: flex-start; color: var(--marrom); }
+
+/* ---------- 27. Avaliações ---------- */
+.avaliacao-topo {
+  display: flex; flex-wrap: wrap; gap: clamp(22px, 4vw, 56px);
+  align-items: center; justify-content: space-between;
+  background: var(--offwhite); border: 1px solid var(--linha);
+  border-radius: var(--raio-lg); padding: clamp(20px, 3vw, 30px);
+  margin-bottom: 26px;
+}
+.avaliacao-media { display: flex; flex-direction: column; gap: 4px; }
+.avaliacao-numero {
+  font-family: var(--fonte-serifa); font-size: clamp(2.4rem, 5vw, 3rem);
+  line-height: 1; color: var(--marrom-esc);
+}
+.avaliacao-stats { display: flex; gap: clamp(18px, 3vw, 44px); flex-wrap: wrap; }
+.avaliacao-stats li { display: flex; flex-direction: column; gap: 3px; font-size: .84rem; color: var(--texto-suave); }
+.avaliacao-stats strong {
+  font-family: var(--fonte-serifa); font-size: 1.4rem;
+  color: var(--marrom-esc); font-weight: 500;
+}
+.avaliacoes-grade {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.avaliacao-card {
+  background: var(--branco); border: 1px solid var(--linha);
+  border-radius: var(--raio-lg); padding: 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.avaliacao-card-topo { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.avaliacao-texto { font-size: .93rem; color: var(--texto-suave); flex: 1; }
+.avaliacao-autor {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; font-size: .88rem; color: var(--marrom-esc);
+}
+.selo-verificada {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .68rem; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--oliva-esc);
+}
+.selo-verificada svg { width: 13px; height: 13px; }
+.produto-avaliacao a { color: inherit; }
+.produto-avaliacao a:hover { color: var(--marrom); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 28. Utilitários ---------- */
 [hidden] { display: none !important; }
 .vazio { text-align: center; padding-block: 60px; color: var(--texto-suave); }
 .vazio h2, .vazio h3 { font-family: var(--fonte-serifa); font-size: 1.5rem; color: var(--texto); margin-bottom: 8px; }
 
-/* ---------- 27. Responsivo ---------- */
+/* ---------- 29. Responsivo ---------- */
 @media (max-width: 1080px) {
   .nav-principal ul { gap: 14px; }
   .nav-link { font-size: .74rem; }
@@ -913,6 +973,11 @@ p  { margin: 0; }
   .compra .btn { flex: 1 1 100%; order: 2; }
   .qtd { order: 1; }
   .favorito-grande { order: 1; }
+
+  .reposicao-campos { flex-direction: column; }
+  .reposicao-campos .btn { width: 100%; }
+  .avaliacao-topo { flex-direction: column; align-items: flex-start; }
+  .avaliacao-autor { flex-wrap: wrap; }
 
   .rodape-base { flex-direction: column; text-align: center; align-items: center; }
   .pagamentos { justify-content: center; }

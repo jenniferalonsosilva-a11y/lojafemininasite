@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AirPlay TV</string>
+    <string name="status_idle">Aguardando conexao...</string>
+</resources>

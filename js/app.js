@@ -53,6 +53,11 @@ const ICONES = {
   pinterest: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-5 0-2.6-1.9-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.4.1-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"/></svg>'
 };
 
+/* ---------- Métricas (PRD §9) ---------- */
+function metrica(evento, dados) {
+  if (typeof Metricas !== 'undefined') Metricas.registrar(evento, dados);
+}
+
 /* ---------- Toast ---------- */
 function toast(msg, tipo = 'ok') {
   let area = document.querySelector('.toast-area');
@@ -147,6 +152,21 @@ const UI = {
     }
   },
 
+  atualizarContadorFavoritos() {
+    const el = document.getElementById('cont-favoritos');
+    if (!el) return;
+    const q = Favoritos.lista().length;
+    el.textContent = q > 99 ? '99+' : q;
+    el.hidden = q === 0;
+    el.setAttribute('aria-hidden', 'true');
+    const link = el.closest('a');
+    if (link) {
+      link.setAttribute('aria-label', q === 0
+        ? 'Favoritos, lista vazia'
+        : `Favoritos, ${q} ${q === 1 ? 'peça' : 'peças'} salva${q === 1 ? '' : 's'}`);
+    }
+  },
+
   destacarNav() {
     const pagina = document.body.dataset.pagina;
     if (!pagina) return;
@@ -212,6 +232,7 @@ function configurarBusca() {
     const q = input.value.trim();
     if (!q) return;
     caixa.hidden = true;
+    metrica('busca', { termo: q });
     window.location.href = 'categoria.html?q=' + encodeURIComponent(q);
   });
 
@@ -299,18 +320,22 @@ function cardProduto(p) {
     </article>`;
 }
 
-/* Liga os botões de favorito dentro de um contêiner */
+/* Liga os botões de favorito dentro de um contêiner (idempotente) */
 function ligarFavoritos(cont) {
   cont.querySelectorAll('[data-fav]').forEach(btn => {
+    if (btn.dataset.favLigado === '1') return;
+    btn.dataset.favLigado = '1';
     btn.addEventListener('click', e => {
       e.preventDefault();
       const id = btn.dataset.fav;
       const adicionado = Favoritos.alternar(id);
+      metrica('favorito', { id: id, acao: adicionado ? 'adicionar' : 'remover' });
       document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => {
         b.setAttribute('aria-pressed', String(adicionado));
         b.setAttribute('aria-label', adicionado ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
       });
       toast(adicionado ? 'Adicionado aos favoritos' : 'Removido dos favoritos');
+      UI.atualizarContadorFavoritos();
     });
   });
 }
@@ -327,6 +352,7 @@ function configurarWhats() {
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   UI.atualizarContador();
+  UI.atualizarContadorFavoritos();
   UI.destacarNav();
   configurarBusca();
   configurarMenu();

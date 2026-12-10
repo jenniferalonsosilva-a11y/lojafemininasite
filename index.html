@@ -44,6 +44,10 @@
       <button class="acao" id="btn-busca" aria-label="Buscar" aria-expanded="false" aria-controls="busca-barra">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
+      <a class="acao" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span class="contador" id="cont-favoritos" hidden>0</span>
+      </a>
       <a class="acao" href="atendimento.html#contato" aria-label="Atendimento">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
       </a>
@@ -85,6 +89,7 @@
     <a href="categoria.html?cat=calcas">Calças</a>
     <a href="categoria.html?cat=acessorios">Acessórios</a>
     <a href="categoria.html?cat=sale" style="color:var(--vinho)">Sale</a>
+    <a href="favoritos.html">Favoritos</a>
     <a href="sobre.html">Sobre a loja</a>
     <a href="atendimento.html">Atendimento</a>
   </nav>
@@ -245,6 +250,7 @@
         <ul>
           <li><a href="sobre.html">Sobre a loja</a></li>
           <li><a href="atendimento.html">Atendimento</a></li>
+          <li><a href="favoritos.html">Favoritos</a></li>
           <li><a href="#">Trocas e devoluções</a></li>
           <li><a href="#">Privacidade</a></li>
         </ul>
@@ -265,6 +271,7 @@
 </a>
 
 <script src="js/data.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/app.js"></script>
 <script src="js/home.js"></script>
 </body>

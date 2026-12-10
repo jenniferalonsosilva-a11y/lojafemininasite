@@ -5,15 +5,15 @@
    ============================================================ */
 
 const CATEGORIAS = [
-  { id: 'novidades',   nome: 'Novidades',        slug: 'novidades' },
-  { id: 'roupas',      nome: 'Roupas',           slug: 'roupas' },
-  { id: 'vestidos',    nome: 'Vestidos',         slug: 'vestidos' },
-  { id: 'conjuntos',   nome: 'Conjuntos',        slug: 'conjuntos' },
-  { id: 'blusas',      nome: 'Blusas',           slug: 'blusas' },
-  { id: 'saias-shorts', nome: 'Saias e shorts',  slug: 'saias-shorts' },
-  { id: 'calcas',      nome: 'Calças',           slug: 'calcas' },
-  { id: 'acessorios',  nome: 'Acessórios',       slug: 'acessorios' },
-  { id: 'sale',        nome: 'Sale',             slug: 'sale' }
+  { id: 'novidades',   nome: 'Novidades',        slug: 'novidades',   desc: 'Peças novas toda semana, escolhidas uma a uma.' },
+  { id: 'roupas',      nome: 'Roupas',           slug: 'roupas',      desc: 'Básicos bem feitos, para usar quase todos os dias.' },
+  { id: 'vestidos',    nome: 'Vestidos',         slug: 'vestidos',    desc: 'Do comprimento curto ao longo, modelos que caem bem em mais de uma ocasião.' },
+  { id: 'conjuntos',   nome: 'Conjuntos',        slug: 'conjuntos',   desc: 'Duas peças que já combinam entre si — use junto ou separe.' },
+  { id: 'blusas',      nome: 'Blusas',           slug: 'blusas',      desc: 'Malhas, camisas e regatas para montar o look em camadas.' },
+  { id: 'saias-shorts', nome: 'Saias e shorts',  slug: 'saias-shorts', desc: 'Curtas e midi, para os dias de calor e para a rotina.' },
+  { id: 'calcas',      nome: 'Calças',           slug: 'calcas',      desc: 'De jeans a alfaiataria, com cintura e caimento que valorizam.' },
+  { id: 'acessorios',  nome: 'Acessórios',       slug: 'acessorios',  desc: 'Bolsas, colares e cintos para dar o acabamento no look.' },
+  { id: 'sale',        nome: 'Sale',             slug: 'sale',        desc: 'Peças com desconto, enquanto durar o estoque.' }
 ];
 
 const CORES = {
@@ -314,7 +314,7 @@ const PRODUTOS = [
     tecido: 'Tecido plano 65% poliéster, 35% viscose',
     caimento: 'Reto, ajustado',
     cuidados: 'Lavar à seco. Passar em temperatura média.',
-    tamanhos: estoque([3, 5, 6, 3, 1]),
+    tamanhos: estoque([0, 0, 0, 0, 0]),
     tipoTamanho: 'roupa'
   },
   {

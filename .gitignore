@@ -1,0 +1,23 @@
+# segredos e ambiente
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+credentials*
+secrets*
+
+# backups e dumps
+*.sql
+*.sql.gz
+*backup*
+
+# build / IDE
+build/
+.gradle/
+.idea/
+*.iml
+node_modules/
+.DS_Store
+local.properties

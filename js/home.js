@@ -47,7 +47,7 @@ function montarVendidas() {
 function montarLooks() {
   const alvo = document.getElementById('grade-looks');
   if (!alvo) return;
-  alvo.innerHTML = LOOKS.map(look => {
+  alvo.innerHTML = LOOKS.map((look, idx) => {
     const itens = look.produtos
       .map(id => acharProduto(id))
       .filter(Boolean)
@@ -73,10 +73,36 @@ function montarLooks() {
             <span><strong>Look completo</strong></span>
             <span><strong>${brl(total)}</strong></span>
           </div>
-          <a class="btn btn--contorno btn--largo" href="carrinho.html">Comprar o look</a>
+          <a class="btn btn--contorno btn--largo" href="carrinho.html" data-look="${idx}" role="button">Comprar o look</a>
         </div>
       </article>`;
   }).join('');
+
+  alvo.querySelectorAll('[data-look]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const look = LOOKS[parseInt(btn.dataset.look, 10)];
+      let adicionados = 0;
+
+      look.produtos.forEach(id => {
+        const prod = acharProduto(id);
+        if (!prod) return;
+        const tam = Object.keys(prod.tamanhos).find(t => prod.tamanhos[t] > 0);
+        if (!tam) return;
+        Carrinho.adicionar(prod, tam, prod.cores[0], 1);
+        adicionados++;
+      });
+
+      metrica('look_adicionado', { look: look.titulo, qtd: adicionados });
+
+      if (!adicionados) {
+        toast('Essas peças estão esgotadas no momento', 'erro');
+        return;
+      }
+      toast('Look completo adicionado à sacola');
+      setTimeout(() => { window.location.href = 'carrinho.html'; }, 700);
+    });
+  });
 }
 
 function montarInformativos() {
@@ -98,6 +124,7 @@ function configurarNewsletter() {
     const msg = document.getElementById('news-msg');
     if (!email.value.trim()) return;
     msg.textContent = 'Pronto! Seu cupom AURORA10 já está valendo — confira no e-mail.';
+    metrica('newsletter_cadastro', {});
     email.value = '';
     toast('Cadastro realizado. Bem-vinda!');
   });

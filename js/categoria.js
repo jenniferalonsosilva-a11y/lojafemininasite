@@ -227,6 +227,7 @@
     } else {
       return;
     }
+    metrica("filtro_aplicado", { filtro: alvo.dataset.tamanho || alvo.dataset.cor || alvo.id });
     render();
   });
 
@@ -237,6 +238,9 @@
       ? "até R$ 500"
       : "até " + brl(estado.precoMax);
     render();
+  });
+  elPreco.addEventListener("change", function () {
+    metrica("filtro_aplicado", { filtro: "preco" });
   });
 
   // chips: remover filtro individual
@@ -274,6 +278,7 @@
   elOrdenar.value = estado.ordenar;
   elOrdenar.addEventListener("change", function () {
     estado.ordenar = elOrdenar.value;
+    metrica("ordenacao", { valor: estado.ordenar });
     render();
   });
 

@@ -98,6 +98,16 @@
     renderResumo();
   }
 
+  /* ---------- métrica: sacola visualizada com itens ---------- */
+  var jaAnotouCarrinho = false;
+  function anotarCarrinho() {
+    if (jaAnotouCarrinho) return;
+    if (Carrinho.itens().length) {
+      jaAnotouCarrinho = true;
+      metrica("carrinho_visualizado", { itens: Carrinho.quantidade() });
+    }
+  }
+
   /* ---------- eventos da lista ---------- */
   elLista.addEventListener("click", function (e) {
     var artigo = e.target.closest(".item-carrinho");
@@ -160,6 +170,7 @@
     elRes.style.color = "var(--oliva-esc)";
     elRes.innerHTML = "CEP " + esc(inputCep.value) + " · " +
       (gratis ? "frete grátis" : brl(frete.valor)) + " · entrega em " + frete.prazo;
+    metrica("calculo_frete", { cep: inputCep.value, gratis: gratis });
     renderResumo();
   });
 
@@ -173,10 +184,12 @@
       cupomAtivo = "AURORA10";
       elMsg.style.color = "var(--oliva-esc)";
       elMsg.textContent = "Cupom aplicado: 10% de desconto.";
+      metrica("cupom", { codigo: codigo, valido: true });
     } else {
       cupomAtivo = null;
       elMsg.style.color = "var(--vinho)";
       elMsg.textContent = "Cupom inválido. Tente AURORA10.";
+      metrica("cupom", { codigo: codigo, valido: false });
     }
     renderResumo();
   });
@@ -195,6 +208,14 @@
 
     var numero = String(Math.floor(10000 + Math.random() * 90000));
     var prazo = frete.prazo;
+
+    metrica("compra", {
+      valor: total(),
+      itens: Carrinho.quantidade(),
+      cupom: cupomAtivo || "",
+      pedido: "AUR" + numero
+    });
+
     document.getElementById("pedido-texto").innerHTML =
       "Pedido <strong>#AUR" + numero + "</strong> confirmado no valor de <strong>" +
       brl(total()) + "</strong>.<br>Entrega estimada em " + esc(prazo) +
@@ -213,4 +234,5 @@
 
   /* ---------- início ---------- */
   render();
+  anotarCarrinho();
 })();
