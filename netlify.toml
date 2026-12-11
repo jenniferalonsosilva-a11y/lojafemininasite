@@ -1,0 +1,33 @@
+# Configuração do Netlify — site Enerclima (pasta enerclima/)
+# Build estático: sem comandos, apenas publicar a pasta.
+
+[build]
+  publish = "enerclima"
+
+# Segurança: força HTTPS e adiciona cabeçalhos de proteção
+# (recomendações da auditoria AppSec)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# Cache agressivo para imagens e CSS/JS versionados
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
